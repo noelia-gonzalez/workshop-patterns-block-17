@@ -23,6 +23,18 @@ export function sumToN(n) {
  */
 export function factorial(n) {
   // TODO
+  if (typeof n !== "number") {
+    return NaN;
+  } else if (n < 0) {
+    return undefined;
+  } else if (n === 0) {
+    return 1;
+  }
+  let product = 1;
+  for (let i = 1; i <= n; i++) {
+    product *= i;
+  }
+  return product;
 }
 
 /**
@@ -33,6 +45,16 @@ export function factorial(n) {
  */
 export function buildNArray(n) {
   // TODO
+  if (typeof n !== "number") {
+    return null;
+  } else if (n <= 0) {
+    return [];
+  }
+  const arr = [];
+  for (let i = 1; i <= n; i++) {
+    arr.push(i);
+  }
+  return arr;
 }
 
 /**
@@ -41,6 +63,13 @@ export function buildNArray(n) {
  */
 export function getLongestString(strings) {
   // TODO
+  let longestString = ``;
+  for (let str of strings) {
+    if (str.length > longestString.length) {
+      longestString = str;
+    }
+  }
+  return longestString;
 }
 
 /**
@@ -49,6 +78,13 @@ export function getLongestString(strings) {
  */
 export function countPresent(attendance) {
   // TODO
+  let totalPresent = 0;
+  for (let i = 0; i < attendance.length; i++) {
+    if (attendance[i] === true) {
+      totalPresent += 1;
+    }
+  }
+  return totalPresent;
 }
 
 /**
@@ -63,4 +99,21 @@ export function countPresent(attendance) {
  */
 export function complementDNA(dna) {
   // TODO
+  let newDna = [];
+  if (typeof dna !== `string`) {
+    return null;
+  } else {
+    for (let i = 0; i < dna.length; i++) {
+      if (dna[i] === `A`) {
+        newDna.push(`T`);
+      } else if (dna[i] === `C`) {
+        newDna.push(`G`);
+      } else if (dna[i] === `T`) {
+        newDna.push(`A`);
+      } else if (dna[i] === `G`) {
+        newDna.push(`C`);
+      }
+    }
+  }
+  return newDna.join(``);
 }

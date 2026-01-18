@@ -13,7 +13,7 @@ export function makeBoard(rows, cols) {
   const board = [];
   for (let i = 0; i < rows; i++) {
     const row = [];
-    for (let j = 0; j < cols; j++) {
+    for (let a = 0; a < cols; a++) {
       row.push("-");
     }
     board.push(row);
@@ -37,6 +37,22 @@ export function makeBoard(rows, cols) {
  */
 export function makeTriangle(size) {
   // TODO
+  const triangle = [];
+
+  if (Number.isNaN(size) || typeof size !== "number") {
+    return null;
+  }
+  if (size <= 0) {
+    return [];
+  }
+  for (let i = 0; i < size; i++) {
+    const row = [];
+    for (let a = 0; a < i + 1; a++) {
+      row.push("-");
+    }
+    triangle.push(row);
+  }
+  return triangle;
 }
 
 /**
@@ -47,4 +63,20 @@ export function makeTriangle(size) {
  */
 export function countLetter(words, letter) {
   // TODO
+  let count = 0;
+  if (words.length === 0) {
+    return 0;
+  } else if (typeof letter !== "string") {
+    return 0;
+  }
+  for (let i = 0; i < words.length; i++) {
+    let currentWord = words[i];
+    for (let a = 0; a < currentWord.length; a++) {
+      let currenLetter = currentWord[a];
+      if (currenLetter === letter) {
+        count++;
+      }
+    }
+  }
+  return count;
 }

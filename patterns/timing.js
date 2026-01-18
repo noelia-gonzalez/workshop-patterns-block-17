@@ -20,6 +20,15 @@ export function isSongInPlaylist(playlist, song) {
  */
 export function isAllEven(numbers) {
   // TODO
+  if (numbers.length === 0) {
+    return undefined;
+  }
+  for (let i = 0; i < numbers.length; i++) {
+    if (numbers[i] % 2 != 0) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /**
@@ -33,4 +42,18 @@ export function isAllEven(numbers) {
  */
 export function haveEnoughFood(backpack, people) {
   // TODO
+  //if food >= people return true
+  //if food < people return false
+  if (people === 0) {
+    return true;
+  }
+  for (const food of backpack) {
+    if (food.category === `food`) {
+      people--;
+    }
+  }
+  if (people <= 0) {
+    return true;
+  }
+  return false;
 }
